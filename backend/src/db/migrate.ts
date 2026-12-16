@@ -12,6 +12,13 @@ const MIGRATIONS_DIR = path.resolve(here, '../../migrations');
  * so re-running is a no-op. Returns the names applied by this call.
  */
 export async function migrate(pool: Pool, dir = MIGRATIONS_DIR): Promise<string[]> {
+  const { rows: enc } = await pool.query<{ server_encoding: string }>('show server_encoding');
+  if (enc[0]?.server_encoding !== 'UTF8') {
+    throw new Error(
+      `The database encoding is ${enc[0]?.server_encoding}, but HomePlatform needs UTF8 ` +
+        '(listings contain Cyrillic text). Recreate the database with ENCODING \'UTF8\'.',
+    );
+  }
   await pool.query(`
     create table if not exists schema_migrations (
       name text primary key,

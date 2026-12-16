@@ -20,6 +20,8 @@ const pg = new EmbeddedPostgres({
   password: 'postgres',
   port,
   persistent: true,
+  // Without this a Windows host picks its ANSI code page (WIN1252) and rejects Cyrillic text.
+  initdbFlags: ['--encoding=UTF8', '--locale=C'],
   onLog: () => {},
   onError: (e) => console.error(String(e).trim()),
 });

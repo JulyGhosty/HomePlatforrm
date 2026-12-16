@@ -9,6 +9,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "migrate": "tsx src/db/migrate-cli.ts",
+    "seed": "tsx src/seed/run.ts",
+    "reset": "tsx src/db/reset-cli.ts",
     "test": "vitest run"
   },
   "dependencies": {

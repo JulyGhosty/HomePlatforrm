@@ -66,7 +66,7 @@ create table listings (
   lng                 double precision not null,
   coord_source        text not null check (coord_source in ('exact', 'area', 'city')),
   features            text[] not null default '{}',
-  first_published_at  timestamptz not null default now(),
+  listed_at           timestamptz not null default now(),   -- start of the current listing period; a relisting resets it
   last_drop_pct       smallint check (last_drop_pct > 0),         -- most recent price cut, last 30 days
   last_drop_at        timestamptz,
   created_at          timestamptz not null default now(),
@@ -81,7 +81,7 @@ create index listings_search_idx on listings (status, operation, property_type);
 create index listings_area_idx on listings (area_id) where status = 'active';
 create index listings_geo_idx on listings (lat, lng) where status = 'active';
 create index listings_price_idx on listings (price_eur_norm) where status = 'active';
-create index listings_published_idx on listings (first_published_at desc) where status = 'active';
+create index listings_published_idx on listings (listed_at desc) where status = 'active';
 
 -- Keep price_eur_norm in step with the advertised price (EUR/month for rent,
 -- EUR total for sale). A daily rent is normalised at 30 days.
