@@ -6,6 +6,7 @@ import express, { type Express } from 'express';
 import type { Pool } from 'pg';
 import { configRouter } from './api/config.js';
 import { detailRouter } from './api/detail.js';
+import { guidesRouter } from './api/guides.js';
 import { errorHandler } from './api/http.js';
 import { mapRouter } from './api/map.js';
 import { searchRouter } from './api/search.js';
@@ -27,6 +28,7 @@ export function createApp(pool: Pool): Express {
     );
   });
   app.use('/api/config', configRouter(pool));
+  app.use('/api/guides', guidesRouter());
   app.use('/api/listings/search', searchRouter(pool));
   app.use('/api/listings/map', mapRouter(pool));
   app.use('/api/listings', detailRouter(pool));
