@@ -297,7 +297,7 @@ export function generateCatalogue(options: GenerateOptions = {}): GeneratedListi
       sqm = lo + (hi - lo) * rng.next() ** 1.6;
       bathrooms = commercialKind === 'warehouse' ? rng.int(1, 2) : rng.int(1, 3);
     }
-    sqm = Math.round(Math.max(sqm, 22) * 2) / 2;
+    sqm = Math.round(Math.max(sqm, 22));
     // A few feeds omit the floor area altogether.
     const areaSqm: number | null = propertyType === 'apartment' && rng.chance(0.06) ? null : sqm;
 

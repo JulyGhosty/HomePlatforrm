@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { api } from '../api/client';
+import { api, ApiError } from '../api/client';
 import { useI18n } from '../i18n';
 import type { Filters } from '../lib/filters';
 
@@ -41,5 +41,24 @@ export function useFeed(changes: Partial<Filters>, size: number) {
   return useQuery({
     queryKey: ['feed', filters, locale, size],
     queryFn: () => api.search(filters, locale, 1, size),
+  });
+}
+
+export function useListing(id: string | undefined) {
+  const { locale } = useI18n();
+  return useQuery({
+    queryKey: ['listing', id, locale],
+    queryFn: () => api.listing(id!, locale),
+    enabled: !!id,
+    retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 1,
+  });
+}
+
+/** Fetched separately so the page never waits on it. */
+export function usePriceHistory(id: string | undefined) {
+  return useQuery({
+    queryKey: ['history', id],
+    queryFn: () => api.history(id!),
+    enabled: !!id,
   });
 }

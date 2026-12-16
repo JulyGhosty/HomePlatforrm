@@ -1,6 +1,7 @@
 import type { ListingCard, PropertyType, RentTerm } from '../api/types';
 import type { IconName } from '../components/Icon';
 import type { TFunction } from '../i18n';
+import { messages, type MessageKey } from '../i18n/messages';
 
 export const propertyTypeLabel = (t: TFunction, type: PropertyType | string): string => {
   switch (type) {
@@ -29,3 +30,11 @@ export function bedroomsLabel(t: TFunction, bedrooms: number | null): string | n
 }
 
 export const placeLine = (l: ListingCard['location']): string => `${l.area}, ${l.city}`;
+
+/** Name of a listing feature. A feature the UI has no wording for is shown humanised, not as a crash. */
+export function featureLabel(t: TFunction, feature: string): string {
+  const key = `feature.${feature}`;
+  if (key in messages) return t(key as MessageKey);
+  const words = feature.replace(/_/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
