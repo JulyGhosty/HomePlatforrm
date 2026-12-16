@@ -21,6 +21,7 @@ export const EMPTY_FILTERS: Filters = { bedrooms: [], currency: 'EUR', areas: []
 export const BEDROOM_BUCKETS = ['1', '2', '3', '4+'] as const;
 export const PROPERTY_TYPE_CHIPS: PropertyType[] = ['apartment', 'house', 'commercial'];
 export const RENT_TERMS: RentTerm[] = ['long_term', 'short_term', 'daily'];
+export const SORTS: Sort[] = ['relevance', 'newest', 'price_asc', 'price_desc', 'reduced'];
 
 /** Buckets in ascending order, so a label never depends on which chip was tapped first. */
 export function sortBuckets(buckets: string[]): string[] {
