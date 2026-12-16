@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { api, ApiError } from '../api/client';
 import { useI18n } from '../i18n';
 import type { Filters } from '../lib/filters';
@@ -60,5 +60,32 @@ export function usePriceHistory(id: string | undefined) {
     queryKey: ['history', id],
     queryFn: () => api.history(id!),
     enabled: !!id,
+  });
+}
+
+export interface Viewport {
+  /** [minLng, minLat, maxLng, maxLat] */
+  bbox: [number, number, number, number];
+  zoom: number;
+}
+
+/** Markers and clusters for the visible part of the map, under the current filters. */
+export function useMapData(filters: Filters, view: Viewport | null) {
+  // Rounded so a one-pixel drag does not count as a new question.
+  const key = view && { bbox: view.bbox.map((n) => Math.round(n * 1000) / 1000), zoom: Math.round(view.zoom) };
+  return useQuery({
+    queryKey: ['map', filters, key],
+    queryFn: () => api.map(filters, view!.bbox, view!.zoom),
+    enabled: !!view,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useListingsByIds(ids: string[]) {
+  const { locale } = useI18n();
+  return useQuery({
+    queryKey: ['by-ids', ids, locale],
+    queryFn: () => api.byIds(ids, locale),
+    enabled: ids.length > 0,
   });
 }

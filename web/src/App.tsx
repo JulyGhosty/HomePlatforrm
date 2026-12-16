@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { ListingMapPage } from './pages/ListingMapPage';
 import { ListingPage } from './pages/ListingPage';
+import { MapPage } from './pages/MapPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ResultsPage } from './pages/ResultsPage';
 import { SearchPage } from './pages/SearchPage';
@@ -18,6 +19,7 @@ export function App() {
         <Route index element={<HomePage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/search/results" element={<ResultsPage />} />
+        <Route path="/map" element={<MapPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

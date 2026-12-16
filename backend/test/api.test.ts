@@ -150,6 +150,15 @@ describe('search', () => {
     expect(inj.body.total).toBe(0);
   });
 
+  it('fetches specific listings by id, ignoring other filters nothing else asks for', async () => {
+    const { rows } = await pool.query("select id from listings where status = 'active' order by id limit 3");
+    const ids = rows.map((r) => r.id as string);
+    const res = (await get(`/api/listings/search?ids=${ids.join(',')}`)).body;
+    expect(res.total).toBe(3);
+    expect(res.items.map((i: { id: string }) => i.id).sort()).toEqual([...ids].sort());
+    expect((await get('/api/listings/search?ids=not-a-uuid')).status).toBe(400);
+  });
+
   it('rejects malformed parameters with a 400 and details', async () => {
     for (const bad of ['operation=lease', 'page=0', 'page_size=500', 'bedrooms=abc', 'min_price=-5', 'sort=random']) {
       const res = await get(`/api/listings/search?${bad}`);

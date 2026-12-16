@@ -7,13 +7,13 @@ import { Icon } from './Icon';
 import { PriceText } from './Price';
 
 /** One listing in a results grid or feed. */
-export function ListingCard({ listing: l }: { listing: Card }) {
+export function ListingCard({ listing: l, compact = false }: { listing: Card; compact?: boolean }) {
   const { t, locale } = useI18n();
   const beds = bedroomsLabel(t, l.bedrooms);
   const isNew = l.daysListed <= 3;
 
   return (
-    <Link to={`/listings/${l.id}`} className="card" aria-label={l.title}>
+    <Link to={`/listings/${l.id}`} className={compact ? 'card card-compact' : 'card'} aria-label={l.title}>
       <div className="card-photo">
         {l.coverUrl ? (
           <img src={l.coverUrl} alt="" loading="lazy" decoding="async" />

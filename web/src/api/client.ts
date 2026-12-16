@@ -49,6 +49,10 @@ export const api = {
       `/api/listings/search?${toQueryParams(filters, { locale, page, page_size: pageSize })}`,
     ),
 
+  /** Specific listings, for opening a map pin or a stack of pins. */
+  byIds: (ids: string[], locale: Locale) =>
+    request<SearchResponse>(`/api/listings/search?ids=${ids.join(',')}&page_size=50&locale=${locale}`),
+
   map: (filters: Filters, bbox: [number, number, number, number], zoom: number) =>
     request<MapResponse>(
       `/api/listings/map?${toQueryParams({ ...filters, sort: 'relevance' }, {

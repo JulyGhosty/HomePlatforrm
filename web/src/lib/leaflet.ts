@@ -29,4 +29,26 @@ export const pinIcon = (confidence: LocationConfidence) =>
     iconAnchor: [15, 36],
   });
 
+const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => ESCAPES[c]!);
+
+/**
+ * A price pill. A precise pin is drawn solid; one that is only a neighbourhood
+ * centre or a shared point is drawn dashed, so the map never looks surer than it is.
+ */
+export const pricePillIcon = (label: string, opts: { precise: boolean; selected: boolean }) =>
+  L.divIcon({
+    className: 'pill-anchor',
+    html: `<span class="pill ${opts.precise ? 'pill-exact' : 'pill-soft'}${opts.selected ? ' pill-selected' : ''}">${escapeHtml(label)}</span>`,
+    iconSize: [0, 0],
+  });
+
+/** A bubble for several listings: round for a cluster (zoom in to split it), square for a stack on one pin. */
+export const groupIcon = (count: number, kind: 'cluster' | 'stack') =>
+  L.divIcon({
+    className: 'pill-anchor',
+    html: `<span class="bubble bubble-${kind}">${count}</span>`,
+    iconSize: [0, 0],
+  });
+
 export type { PropertyType };

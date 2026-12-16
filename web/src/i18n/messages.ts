@@ -1,6 +1,7 @@
 import common from './messages/common';
 import detail from './messages/detail';
 import home from './messages/home';
+import map from './messages/map';
 import search from './messages/search';
 import settings from './messages/settings';
 
@@ -8,6 +9,7 @@ export const messages = {
   ...common,
   ...detail,
   ...home,
+  ...map,
   ...search,
   ...settings,
 };

@@ -26,6 +26,8 @@ export const filterSchema = z.object({
   currency: z.preprocess(blank, z.enum(['EUR', 'USD', 'GBP']).default('EUR')),
   city: optional(z.string().max(60)),
   area: optional(z.string().transform((s) => s.split(',').filter(Boolean)).pipe(z.array(z.string().max(60)).max(30))),
+  /** Restrict to specific listings (the map uses this to open a pin or a stack of pins). */
+  ids: optional(z.string().transform((s) => s.split(',').filter(Boolean)).pipe(z.array(z.string().uuid()).max(50))),
 });
 export type Filters = z.infer<typeof filterSchema>;
 
@@ -90,6 +92,7 @@ export function buildWhere(f: Filters, p: Params): string {
   if (f.min_price !== undefined) where.push(`l.price_eur_norm >= ${p.add(f.min_price * rate)}`);
   if (f.max_price !== undefined) where.push(`l.price_eur_norm <= ${p.add(f.max_price * rate)}`);
 
+  if (f.ids?.length) where.push(`l.id = any(${p.add(f.ids)}::uuid[])`);
   if (f.city) where.push(`c.slug = ${p.add(f.city)}`);
   if (f.area?.length) where.push(`a.slug = any(${p.add(f.area)}::text[])`);
 
