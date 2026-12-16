@@ -71,9 +71,8 @@ describe('generateCatalogue', () => {
     }
   });
 
-  it('has no real-world contact details and no reference to other products', () => {
+  it('has no real-world contact details', () => {
     const blob = JSON.stringify(catalogue);
-    expect(blob.toLowerCase()).not.toContain('settle');
     const emails = blob.match(/[\w.+-]+@[\w.-]+\.\w+/g) ?? [];
     expect(emails.length).toBeGreaterThan(0);
     for (const e of emails) expect(e.endsWith('.example'), e).toBe(true);

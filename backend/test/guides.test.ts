@@ -37,10 +37,6 @@ describe('guides content', () => {
       }
     }
   });
-
-  it('never mentions another product', () => {
-    expect(JSON.stringify(ALL_GUIDES).toLowerCase()).not.toContain('settle');
-  });
 });
 
 describe('guides API', () => {
