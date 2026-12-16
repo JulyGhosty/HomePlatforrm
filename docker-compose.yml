@@ -1,0 +1,20 @@
+# Optional: the same database as `npm run db:start`, for people who have Docker.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: homeplatform
+    ports:
+      - "5433:5432"
+    volumes:
+      - homeplatform-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d homeplatform"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  homeplatform-pg:
