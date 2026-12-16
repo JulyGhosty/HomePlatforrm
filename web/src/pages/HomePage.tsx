@@ -1,9 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom';
 import type { Operation } from '../api/types';
+import { GuideCard } from '../components/GuideCard';
 import { Icon } from '../components/Icon';
 import { ListingCard, ListingCardSkeleton } from '../components/ListingCard';
 import { ErrorState } from '../components/States';
-import { useFeed } from '../hooks/queries';
+import { useFeed, useGuides } from '../hooks/queries';
 import { useT } from '../i18n';
 import { useFilters } from '../lib/FiltersContext';
 import { EMPTY_FILTERS } from '../lib/filters';
@@ -39,6 +40,24 @@ function FeedSection({
             : feed.data.items.map((l) => <ListingCard key={l.id} listing={l} />)}
         </div>
       )}
+    </section>
+  );
+}
+
+function GuidePick() {
+  const t = useT();
+  const guides = useGuides('rent');
+  const pick = guides.data?.find((g) => g.featured);
+  if (!pick) return null;
+  return (
+    <section className="home-section">
+      <div className="section-head">
+        <h2>{t('guides.pick')}</h2>
+        <Link to="/guides" className="link-btn">
+          {t('common.seeAll')}
+        </Link>
+      </div>
+      <GuideCard guide={pick} featured />
     </section>
   );
 }
@@ -90,6 +109,7 @@ export function HomePage() {
         size={4}
         onSeeAll={() => browse({ sort: 'reduced' })}
       />
+      <GuidePick />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { GuidePage } from './pages/GuidePage';
+import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import { ListingMapPage } from './pages/ListingMapPage';
 import { ListingPage } from './pages/ListingPage';
@@ -20,6 +22,8 @@ export function App() {
         <Route path="/search" element={<SearchPage />} />
         <Route path="/search/results" element={<ResultsPage />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/guides" element={<GuidesPage />} />
+        <Route path="/guides/:id" element={<GuidePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

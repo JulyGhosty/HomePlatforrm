@@ -1,5 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { api, ApiError } from '../api/client';
+import type { GuideTopic } from '../api/types';
 import { useI18n } from '../i18n';
 import type { Filters } from '../lib/filters';
 
@@ -87,5 +88,25 @@ export function useListingsByIds(ids: string[]) {
     queryKey: ['by-ids', ids, locale],
     queryFn: () => api.byIds(ids, locale),
     enabled: ids.length > 0,
+  });
+}
+
+export function useGuides(topic?: GuideTopic) {
+  const { locale } = useI18n();
+  return useQuery({
+    queryKey: ['guides', topic ?? 'all', locale],
+    queryFn: async () => (await api.guides(locale, topic)).guides,
+    staleTime: Infinity,
+  });
+}
+
+export function useGuide(id: string | undefined) {
+  const { locale } = useI18n();
+  return useQuery({
+    queryKey: ['guide', id, locale],
+    queryFn: () => api.guide(id!, locale),
+    enabled: !!id,
+    staleTime: Infinity,
+    retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 1,
   });
 }
