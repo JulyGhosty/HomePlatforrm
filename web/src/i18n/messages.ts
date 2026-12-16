@@ -1,3 +1,4 @@
+import assistant from './messages/assistant';
 import common from './messages/common';
 import detail from './messages/detail';
 import guides from './messages/guides';
@@ -7,6 +8,7 @@ import search from './messages/search';
 import settings from './messages/settings';
 
 export const messages = {
+  ...assistant,
   ...common,
   ...detail,
   ...guides,

@@ -7,20 +7,21 @@ import { formatNumber } from '../lib/format';
 import { propertyTypeLabel, rentTermLabel } from '../lib/labels';
 import { Icon } from './Icon';
 
-interface Chip {
+export interface FilterChip {
   key: string;
   label: ReactNode;
+  /** Plain-text wording, for screen readers and for chat replies. */
   text: string;
+  /** The change that takes this filter away. */
   remove: Partial<Filters>;
 }
 
-/** The filters in force, each removable with one tap. */
-export function ActiveFilters() {
+/** One chip per filter in force, in a fixed order. */
+export function useFilterChips(filters: Filters): FilterChip[] {
   const { t, locale } = useI18n();
-  const { filters, patch } = useFilters();
   const { data: config } = useConfig();
 
-  const chips: Chip[] = [];
+  const chips: FilterChip[] = [];
   const add = (key: string, text: string, remove: Partial<Filters>, label: ReactNode = text) =>
     chips.push({ key, label, text, remove });
 
@@ -52,6 +53,14 @@ export function ActiveFilters() {
     const name = config?.areas.find((a) => a.slug === slug)?.name ?? slug;
     add(`area-${slug}`, name, { areas: filters.areas.filter((a) => a !== slug) });
   }
+  return chips;
+}
+
+/** The filters in force, each removable with one tap. */
+export function ActiveFilters() {
+  const { t } = useI18n();
+  const { filters, patch } = useFilters();
+  const chips = useFilterChips(filters);
 
   if (!chips.length) return null;
   return (

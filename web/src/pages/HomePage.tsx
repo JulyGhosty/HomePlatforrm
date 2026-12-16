@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Operation } from '../api/types';
 import { GuideCard } from '../components/GuideCard';
@@ -66,6 +67,7 @@ export function HomePage() {
   const t = useT();
   const navigate = useNavigate();
   const { set } = useFilters();
+  const [question, setQuestion] = useState('');
 
   const browse = (changes: Partial<typeof EMPTY_FILTERS>) => {
     set({ ...EMPTY_FILTERS, ...changes });
@@ -77,13 +79,28 @@ export function HomePage() {
     <div className="page">
       <section className="hero">
         <h1>{t('app.tagline')}</h1>
-        <Link to="/search" className="hero-search">
-          <Icon name="search" />
-          <span>{t('search.placeholder')}</span>
-          <span className="hero-search-filter" aria-label={t('home.filtersLabel')}>
+        <form
+          className="hero-search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const ask = question.trim();
+            navigate('/assistant', { state: ask ? { ask } : null });
+          }}
+        >
+          <Icon name="chat" />
+          <input
+            className="hero-search-input"
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            placeholder={t('home.askHint')}
+            aria-label={t('assistant.title')}
+            enterKeyHint="send"
+            autoComplete="off"
+          />
+          <Link to="/search" className="hero-search-filter" aria-label={t('home.filtersLabel')}>
             <Icon name="filter" />
-          </span>
-        </Link>
+          </Link>
+        </form>
         <div className="chip-row">
           <button type="button" className="chip" onClick={byOperation('rent')}>
             <Icon name="key" size={16} /> {t('operation.rent')}

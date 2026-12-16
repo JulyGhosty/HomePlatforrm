@@ -1,0 +1,133 @@
+/* Assistant: a conversation that ends in a search. */
+.assistant {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--nav-h) - 56px);
+}
+
+.thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.msg {
+  max-width: min(100%, 560px);
+  padding: 12px 14px;
+  border-radius: 18px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.msg p {
+  margin: 0 0 8px;
+}
+
+.msg > :last-child {
+  margin-bottom: 0;
+}
+
+.msg-bot {
+  align-self: flex-start;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-top-left-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.msg-user {
+  align-self: flex-end;
+  border-top-right-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+.msg-label {
+  margin: 10px 0 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.msg-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.thread-hint {
+  margin: 0;
+  padding: 0 4px;
+}
+
+.msg .chip-row {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-static {
+  min-height: 30px;
+  padding: 0 12px;
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.chip-static:hover {
+  background: var(--primary-soft);
+}
+
+.assistant-cards {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.msg-actions .btn {
+  gap: 6px;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 8px;
+  background: linear-gradient(to top, var(--bg) 70%, transparent);
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.composer-input:focus {
+  border-color: var(--primary);
+  outline: 0;
+}
+
+.composer-send {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+}

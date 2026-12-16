@@ -2,8 +2,8 @@ import type { Msg } from '../types';
 
 export default {
   'home.askHint': {
-    en: 'Ask: “2-bedroom in Alfama under €1,500”',
-    ru: 'Спросите: «2 спальни в Алфаме до 1500 €»',
+    en: 'Ask: “2-bedroom in Arroios under €1,500”',
+    ru: 'Спросите: «2 спальни в Арройуше до 1500 €»',
   },
   'home.filtersLabel': { en: 'Open the filters', ru: 'Открыть фильтры' },
   'home.newest': { en: 'Newest listings', ru: 'Новые объявления' },

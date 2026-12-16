@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { AssistantPage } from './pages/AssistantPage';
 import { GuidePage } from './pages/GuidePage';
 import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
@@ -22,6 +23,7 @@ export function App() {
         <Route path="/search" element={<SearchPage />} />
         <Route path="/search/results" element={<ResultsPage />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/assistant" element={<AssistantPage />} />
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:id" element={<GuidePage />} />
         <Route path="*" element={<NotFoundPage />} />
